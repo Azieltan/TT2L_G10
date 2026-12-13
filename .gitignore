@@ -1,0 +1,16 @@
+# Raw dataset files (examiner & teammates download directly from Kaggle)
+airbnb market data/
+*.parquet
+*.csv
+
+# Blank template & course instruction PDF
+2630 Project guidelines.pdf
+TTXL_GXX_Notebook.ipynb
+
+# Jupyter, Python & Office temporary files
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+~$*.pptx
+.DS_Store
+Thumbs.db
