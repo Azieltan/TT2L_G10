@@ -24,7 +24,21 @@ This project analyzes Malaysia's urban residential short-term rental (STR) marke
 - [`TT2L_G10_Requirements.txt`](TT2L_G10_Requirements.txt) — Python dependencies.
 - [`Airbnb_项目数据初步整理.md`](Airbnb_%E9%A1%B9%E7%9B%AE%E6%95%B0%E6%8D%AE%E5%88%9D%E6%AD%A5%E6%95%B4%E7%90%86.md) — Dataset audit report & methodology notes.
 - [`doc/presentation_script.md`](doc/presentation_script.md) — 4-speaker <10-minute presentation script.
+- [`doc/workload_allocation.md`](doc/workload_allocation.md) — 4-member end-to-end workload & non-code responsibility matrix.
 - [`doc/project_progress.md`](doc/project_progress.md) — Stage-by-stage project log.
+
+---
+
+## Team & Workload Allocation (25% Each — End-to-End Ownership)
+
+Full breakdown in [`doc/workload_allocation.md`](doc/workload_allocation.md):
+
+| Member | Student ID | Owned Block | Slides / Speaker |
+| :--- | :--- | :--- | :--- |
+| Aziel Tan Zheng Chuan | `261UC240LY` | Part A: Problem framing, APA literature review, data governance, YouTube upload & eBwise submission | Slides 1–4 (Speaker 1) |
+| See Wing Kit | `261UC240PJ` | Part B: Cleaning, imputation validation, `past_rates` aggregation, EDA, reproducibility QA & video recording | Slides 5–8 (Speaker 2) |
+| Chia Yuen Ping | `251UC25063` | Part C: Q1 non-parametric inference, Q2 PCA+K-Means clustering, Q3 FP-Growth & Q1–Q3 narrative QA | Slides 9–11 (Speaker 3) |
+| Mojtaba Mohamed Khairalla Mohamed | `241UC240V8` | Part D: Q4 regression & diagnostics, actionable insights, limitations & causality review | Slides 12–15 (Speaker 4) |
 
 ---
 

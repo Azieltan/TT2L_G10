@@ -7,7 +7,7 @@
 
 ---
 
-## Speaker 1 (Slides 1–4) — Background, Domain Alignment & Pipeline Design (~2 min 15 sec)
+## Speaker 1 — Aziel Tan Zheng Chuan (`261UC240LY`) (Slides 1–4) — Background, Domain Alignment & Pipeline Design (~2 min 15 sec)
 
 - **Slide 1 (Title — 15s):**  
   Hello everyone, we are Group `G10` from Tutorial `TT2L` (*Real Estate & Housing Market*). Today we present our data science study on Malaysia's urban residential short-term rental market, examining pricing determinants, asset segmentation, and rental yield drivers.
@@ -20,7 +20,7 @@
 
 ---
 
-## Speaker 2 (Slides 5–8) — Data Quality, Preprocessing & EDA (~2 min 20 sec)
+## Speaker 2 — See Wing Kit (`261UC240PJ`) (Slides 5–8) — Data Quality, Preprocessing & EDA (~2 min 20 sec)
 
 - **Slide 5 (Data Quality Audit — 35s):**  
   Before modeling, we audited both CSV and Parquet files and caught four critical data traps. First, both files suffer from an upstream multi-line text export bug that split 32 Malaysian listings—removing 40 continuation fragments, 31 truncated rows, and 1 broken record leaves 3,752 intact MYR listings. Second, `ttm_adjusted_occupancy` records zero whenever blocked days equal zero, so we use `ttm_occupancy`. Third, we deduplicated amenity strings per listing (fixing tags like `Wifi` exceeding 100%) and dropped `instant_book` (87.3% missing) and `registration` (near-zero variance).
@@ -33,7 +33,7 @@
 
 ---
 
-## Speaker 3 (Slides 9–11) — Q1 Inference, Q2 Clustering & Q3 Pattern Mining (~2 min 20 sec)
+## Speaker 3 — Chia Yuen Ping (`251UC25063`) (Slides 9–11) — Q1 Inference, Q2 Clustering & Q3 Pattern Mining (~2 min 20 sec)
 
 - **Slide 9 (Q1 Hypothesis Tests & Effect Sizes — 50s):**  
   For Q1, Kruskal-Wallis confirms property category has a large effect on nightly rate ($\epsilon^2 = 0.243$) and medium effect on RevPAR ($\epsilon^2 = 0.104$), with Landed Houses outperforming Condos and Apartments (`p_bonf < 0.0001`). More importantly, Cliff's delta prevents us from confusing statistical significance with business value at $n = 3,752$: *Swimming Pool* shows $p = 0.012$ on rate yet a negligible effect ($\delta = -0.065$) and no RevPAR gain. In contrast, *Superhost status* barely changes nightly rate ($\delta = -0.024$) yet boosts median RevPAR by **65%** (RM 47.60 vs. RM 28.90, $\delta = +0.250$) via higher occupancy, while *Free Parking* lifts both rate and RevPAR.
@@ -44,7 +44,7 @@
 
 ---
 
-## Speaker 4 (Slides 12–15) — Q4 Modeling, Diagnostics, Insights & Limitations (~2 min 20 sec)
+## Speaker 4 — Mojtaba Mohamed Khairalla Mohamed (`241UC240V8`) (Slides 12–15) — Q4 Modeling, Diagnostics, Insights & Limitations (~2 min 20 sec)
 
 - **Slide 12 (Q4 Regression Benchmark — 40s):**  
   For Q4, we predicted log nightly rate across an 80/20 split with 5-fold cross-validation. Non-linear ensembles beat linear hedonic models by a wide margin: OLS achieves $R^2 = 0.685$ (MYR MAE RM 80.43), Random Forest reaches $0.745$, and after `GridSearchCV` tuning, `HistGradientBoosting` reaches **$R^2 = 0.7868$** with **MAE RM 66.65**. Excluding just two extreme 99.5th-percentile placeholder outliers in the test set lifts $R^2$ to **0.7988** and drops RMSE by 24% to RM 126.19.
