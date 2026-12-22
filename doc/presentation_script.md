@@ -7,7 +7,7 @@
 
 ---
 
-## Speaker 1 — Aziel Tan Zheng Chuan (`261UC240LY`) (Slides 1–4) — Background, Domain Alignment & Pipeline Design (~2 min 15 sec)
+## Speaker 1 — Aziel Tan Zheng Chuan (`261UC240LY`, Leader) (Slides 1–4) — Background, Domain Alignment & Pipeline Design (~2 min 15 sec)
 
 - **Slide 1 (Title — 15s):**  
   Hello everyone, we are Group `G10` from Tutorial `TT2L` (*Real Estate & Housing Market*). Today we present our data science study on Malaysia's urban residential short-term rental market, examining pricing determinants, asset segmentation, and rental yield drivers.
@@ -20,12 +20,14 @@
 
 ---
 
-## Speaker 2 — See Wing Kit (`261UC240PJ`) (Slides 5–8) — Data Quality, Preprocessing & EDA (~2 min 20 sec)
+## Speaker 2 — Chia Yuen Ping (`251UC25063`) (Slides 5–6; plus Slide 15) — Data Quality & Preprocessing (~1 min 10 sec)
 
 - **Slide 5 (Data Quality Audit — 35s):**  
   Before modeling, we audited both CSV and Parquet files and caught four critical data traps. First, both files suffer from an upstream multi-line text export bug that split 32 Malaysian listings—removing 40 continuation fragments, 31 truncated rows, and 1 broken record leaves 3,752 intact MYR listings. Second, `ttm_adjusted_occupancy` records zero whenever blocked days equal zero, so we use `ttm_occupancy`. Third, we deduplicated amenity strings per listing (fixing tags like `Wifi` exceeding 100%) and dropped `instant_book` (87.3% missing) and `registration` (near-zero variance).
 - **Slide 6 (Preprocessing & Validation — 35s):**  
   Missingness in `bedrooms` (20%) and `guests` (6.4%) is Missing at Random—concentrated in private rooms and studios rather than entire homes. We added missingness flags and applied grouped-median imputation conditioned on `room_type` and `beds`, validating pre- and post-imputation distributions. We also flagged 19 extreme placeholder rates above RM 1,934/night (up to RM 14,704 at 3.3% occupancy) and aggregated longitudinal features from `past_rates`, finishing with 92 features and zero core nulls.
+## Speaker 3 — See Wing Kit (`261UC240PJ`) (Slides 7–8; plus Slide 14) — EDA & Submarket Seasonality (~1 min 10 sec)
+
 - **Slide 7 (Univariate EDA — 35s):**  
   Nightly rates are strongly right-skewed (median RM 217.35, mean RM 298.83), justifying log-transformation for regression and median/IQR reporting. Median occupancy is 15.9%, and Superhosts clearly populate the upper RevPAR frontier. By property type, Landed Houses and Villas lead at RM 60.05 median RevPAR, versus RM 39.00 for Condominiums and RM 13.70 for Private Rooms.
 - **Slide 8 (Submarkets & 12-Month Seasonality — 35s):**  
@@ -33,7 +35,7 @@
 
 ---
 
-## Speaker 3 — Chia Yuen Ping (`251UC25063`) (Slides 9–11) — Q1 Inference, Q2 Clustering & Q3 Pattern Mining (~2 min 20 sec)
+## Speaker 4 — Mojtaba Mohamed Khairalla Mohamed (`241UC240V8`) (Slides 9–13) — Q1–Q4 Modeling, Tuning & Diagnostics (~3 min 30 sec)
 
 - **Slide 9 (Q1 Hypothesis Tests & Effect Sizes — 50s):**  
   For Q1, Kruskal-Wallis confirms property category has a large effect on nightly rate ($\epsilon^2 = 0.243$) and medium effect on RevPAR ($\epsilon^2 = 0.104$), with Landed Houses outperforming Condos and Apartments (`p_bonf < 0.0001`). More importantly, Cliff's delta prevents us from confusing statistical significance with business value at $n = 3,752$: *Swimming Pool* shows $p = 0.012$ on rate yet a negligible effect ($\delta = -0.065$) and no RevPAR gain. In contrast, *Superhost status* barely changes nightly rate ($\delta = -0.024$) yet boosts median RevPAR by **65%** (RM 47.60 vs. RM 28.90, $\delta = +0.250$) via higher occupancy, while *Free Parking* lifts both rate and RevPAR.
@@ -44,13 +46,12 @@
 
 ---
 
-## Speaker 4 — Mojtaba Mohamed Khairalla Mohamed (`241UC240V8`) (Slides 12–15) — Q4 Modeling, Diagnostics, Insights & Limitations (~2 min 20 sec)
-
 - **Slide 12 (Q4 Regression Benchmark — 40s):**  
   For Q4, we predicted log nightly rate across an 80/20 split with 5-fold cross-validation. Non-linear ensembles beat linear hedonic models by a wide margin: OLS achieves $R^2 = 0.685$ (MYR MAE RM 80.43), Random Forest reaches $0.745$, and after `GridSearchCV` tuning, `HistGradientBoosting` reaches **$R^2 = 0.7868$** with **MAE RM 66.65**. Excluding just two extreme 99.5th-percentile placeholder outliers in the test set lifts $R^2$ to **0.7988** and drops RMSE by 24% to RM 126.19.
 - **Slide 13 (Diagnostics & Feature Importance — 35s):**  
   Checking model assumptions, `bedrooms`, `guests`, and `beds` exhibit moderate multicollinearity (VIF 4.15–5.49), supporting our use of regularization and tree splits. Residuals center cleanly around zero, and test permutation importance confirms that guest capacity (`0.226`), micro-location (`latitude` `0.113`, `longitude` `0.038`), `baths`, `property_category`, `rating_overall`, and longitudinal `pr_mean_lead_time` are the top pricing drivers.
-- **Slide 14 (Actionable Insights & Caution — 35s):**  
+### Closing Slides (Edited into Final Flow)
+- **Slide 14 — See Wing Kit (`261UC240PJ`) (Actionable Insights & Caution — 35s):**  
   Practically: investors seeking capital efficiency should target high-turnover urban condos in top markets like George Town and Kota Kinabalu; hosts should prioritize Superhost execution, functional parking/kitchen/washer bundles, and December/mid-year dynamic pricing. Crucially, these findings are observational correlations—not guaranteed causal returns from changing one feature alone.
-- **Slide 15 (Conclusions & Limitations — 30s):**  
+- **Slide 15 — Chia Yuen Ping (`251UC25063`) (Conclusions & Limitations — 30s):**  
   To conclude, we note three honest limitations: major cities cap around 300 listings (a ranked sample rather than a full census), `past_rates` has minor late-year attrition, and we lack floor area or purchase prices to compute net cap-rate ROI. Integrating NAPIC price-per-square-foot benchmarks and transit proximity is the natural next step. Thank you!

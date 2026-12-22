@@ -33,12 +33,12 @@ This project analyzes Malaysia's urban residential short-term rental (STR) marke
 
 Full breakdown in [`doc/workload_allocation.md`](doc/workload_allocation.md):
 
-| Member | Student ID | Owned Block | Slides / Speaker |
+| Member | Student ID | Role & Owned Block | Speaking Segment |
 | :--- | :--- | :--- | :--- |
-| Aziel Tan Zheng Chuan | `261UC240LY` | Part A: Problem framing, APA literature review, data governance, YouTube upload & eBwise submission | Slides 1–4 (Speaker 1) |
-| See Wing Kit | `261UC240PJ` | Part B: Cleaning, imputation validation, `past_rates` aggregation, EDA, reproducibility QA & video recording | Slides 5–8 (Speaker 2) |
-| Chia Yuen Ping | `251UC25063` | Part C: Q1 non-parametric inference, Q2 PCA+K-Means clustering, Q3 FP-Growth & Q1–Q3 narrative QA | Slides 9–11 (Speaker 3) |
-| Mojtaba Mohamed Khairalla Mohamed | `241UC240V8` | Part D: Q4 regression & diagnostics, actionable insights, limitations & causality review | Slides 12–15 (Speaker 4) |
+| Aziel Tan Zheng Chuan | `261UC240LY` | **Leader · Part A**: README, Sec 1–2, APA references, YouTube upload & eBwise submission | Slides 1–4 (~2m 15s) |
+| See Wing Kit | `261UC240PJ` | **Part B**: Sec 5 EDA, **all 15 PPT slides (unified style)**, repo/reproducibility QA & video recording | Slides 7–8 + 14 (~1m 45s) |
+| Chia Yuen Ping | `251UC25063` | **Part C**: Cell 1 + Sec 3–4 cleaning & `past_rates` aggregation, Sec 8–10 synthesis & limitations | Slides 5–6 + 15 (~1m 45s) |
+| Mojtaba Mohamed Khairalla Mohamed | `241UC240V8` | **Part D**: Sec 6–7 full modeling & evaluation (Q1–Q4, CV, tuning, VIF & diagnostics) | Slides 9–13 (~3m 30s) |
 
 ---
 
